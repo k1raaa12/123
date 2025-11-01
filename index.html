@@ -4,133 +4,186 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Ribicha 💖</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet"> <!-- Tambahkan font romantis -->
 <style>
-* { box-sizing: border-box; margin:0; padding:0; }
-html, body { width:100%; height:100%; overflow-x:hidden; font-family:"Poppins", sans-serif; background:linear-gradient(to bottom right, #ffe6f2, #ffd6e8); }
-
-/* Semua halaman */
-.page {
-  display:none; flex-direction:column; justify-content:center; align-items:center; text-align:center;
-  width:100%; height:100vh; padding:20px; overflow-y:auto;
-}
-.active { display:flex; }
-h1 { color:#ff4da6; font-size:2.2em; margin-bottom:15px; }
-p { font-size:1em; line-height:1.6; color:#444; margin:8px 0; }
-
-input { padding:12px 20px; border:2px solid #ff66b2; border-radius:30px; outline:none; width:80%; max-width:300px; margin-bottom:15px; font-size:1em; text-align:center; }
-button { background-color:#ff66b2; color:white; border:none; padding:12px 25px; font-size:1em; border-radius:30px; cursor:pointer; transition:0.3s; margin-top:10px; }
-button:hover { background-color:#ff3385; transform:scale(1.05); }
-
-@keyframes fadeIn { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
-.fadeOut { animation:fadeOut 1s ease forwards; }
-@keyframes fadeOut { from{opacity:1;} to{opacity:0;} }
-
-/* Heart animation */
-.heart { position:fixed; width:18px; height:18px; background-color:#ff4da6; transform:rotate(45deg); animation:fall 6s linear infinite; top:-10px; z-index:0; }
-.heart::before, .heart::after { content:""; position:absolute; width:18px; height:18px; background-color:#ff4da6; border-radius:50%; }
-.heart::before { top:-9px; left:0; }
-.heart::after { left:-9px; top:0; }
-@keyframes fall { to { transform:translateY(100vh) rotate(45deg); opacity:0; } }
-
-/* Photo grid halaman 3 */
-.photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:15px; width:100%; max-width:500px; margin:15px auto; }
-.photo-frame { background-color: rgba(255,230,242,0.85); border-radius:15px; padding:8px; border:3px solid #ff66b2; box-shadow:0 4px 8px rgba(0,0,0,0.2); text-align:center; transition: transform 0.3s; }
-.photo-frame img { max-width:100%; border-radius:10px; transition: transform 0.3s ease; }
-.photo-frame img:hover, .photo-frame img:active { transform: scale(1.05); }
-.photo-frame p { margin-top:5px; font-size:1.1em; color:#ff4da6; font-weight:bold; font-family:'Dancing Script', cursive; }
-
-footer { margin-top:15px; font-size:0.9em; color:#777; }
-#playMusicBtn { position:fixed; bottom:15px; right:15px; background-color:#ff66b2; color:white; border:none; padding:10px 18px; border-radius:25px; cursor:pointer; font-size:0.9em; z-index:9999; box-shadow:0 3px 8px rgba(0,0,0,0.2); }
-
-audio { display:none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(to bottom right, #ffe6f2, #ffd6e8);
+    overflow: hidden;
+    text-align: center;
+    color: #333;
+    transition: background 1s ease;
+  }
+  .page { display: none; padding: 40px 20px; animation: fadeIn 1.5s ease-in-out; height: 100vh; overflow-y: auto; }
+  .active { display: block; }
+  h1 { color: #ff4da6; font-size: 2.4em; margin-top: 50px; }
+  p { width: 85%; margin: 15px auto; font-size: 1.05em; line-height: 1.7; color: #444; text-align: left; }
+  button { background-color: #ff66b2; color: white; border: none; padding: 15px 35px; font-size: 1em; border-radius: 30px; cursor: pointer; transition: 0.3s; margin-top: 30px; }
+  button:hover { background-color: #ff3385; transform: scale(1.05); }
+  input { padding: 12px 20px; border: 2px solid #ff66b2; border-radius: 30px; outline: none; width: 220px; margin-top: 15px; font-size: 1em; text-align: center; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .fadeOut { animation: fadeOut 1s ease forwards; }
+  @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+  .heart { position: fixed; width: 20px; height: 20px; background-color: #ff4da6; transform: rotate(45deg); animation: fall 6s linear infinite; top: -10px; z-index: 0; }
+  .heart::before, .heart::after { content: ""; position: absolute; width: 20px; height: 20px; background-color: #ff4da6; border-radius: 50%; }
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: -10px; top: 0; }
+  @keyframes fall { to { transform: translateY(100vh) rotate(45deg); opacity: 0; } }
+  .photo-frame {
+    display: inline-block;
+    margin: 20px;
+    padding: 10px;
+    border: 5px solid #ff66b2;
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+  .photo-frame img { max-width: 100%; border-radius: 10px; }
+  .photo-frame p { 
+    margin: 10px 0 0 0; 
+    font-size: 1.2em; /* Diperbesar */
+    color: #ff4da6; 
+    font-weight: bold; 
+    text-align: center; /* Ke tengah */
+    font-family: 'Dancing Script', cursive; /* Font romantis */
+  }
+  #page3 { text-align: center; } /* Buat seluruh halaman 3 lebih ke tengah */
+  footer { margin-top: 30px; font-size: 0.9em; color: #777; }
+  #playMusicBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #ff66b2;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9em;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  iframe { width: 100%; max-width: 400px; height: 100px; margin: 20px auto; border-radius: 20px; display: none; border: none; } /* Sembunyikan sampai dimainkan */
 </style>
 </head>
 <body>
 
-<!-- PAGE 1 -->
+<!-- PAGE 1: Secret Code -->
 <div id="page1" class="page active">
   <h1>💖 Secret Entry 💖</h1>
   <p>Hi Ribicha, please enter our secret code to open this message.</p>
   <input type="password" id="passcode" placeholder="Enter your code..." />
+  <br>
   <button onclick="checkCode()">Unlock 💌</button>
   <p id="error" style="color:#ff3385; display:none;">Wrong code, try again 😢</p>
 </div>
 
-<!-- PAGE 2 -->
+<!-- PAGE 2: Apology -->
 <div id="page2" class="page">
   <h1>My Apology for You 💔</h1>
-  <p>Hi! It’s still me, the one who misses you and regrets your departure. My days haven’t been the same since you left my life.</p>
-  <p>I know my words hurt you deeply — rejecting you when you asked for a chance to stay together — and yes… I truly regret that.</p>
-  <p>I feel like I didn’t just lose you, but also lost my world, the one that helped me get through my hardest days.</p>
-  <p>I’m here to apologize for bothering you so much… but I really need you to stay with me.</p>
-  <p>I admit, that night I was selfish and hurt your feelings — feelings that made you refuse to take me back.</p>
-  <p>If your reason for leaving is that we need to grow apart… then I’d rather fix everything with you than live my life alone.</p>
-  <p>At first, I thought my days would go on as usual because I had friends and things to do. But they didn’t. I realized that the one who gave me strength to face my hardest days was you. Yes, you — the one who always supported everything I did, until I found the courage to do things.</p>
-  <p>I’m begging you to come back to me… because I miss you. Maybe this sounds selfish — and I know it does — but whatever you’re thinking about me being fine after you left… it’s not true. I hope you’ll come back to me and fix everything together.</p>
-  <p>It’s better for me to fix a thousand mistakes with you than to fix them by living my life alone. Maybe you’ll think I’m selfish and childish, but please believe me — I really miss you and need you in my life, Ribicha Azeera Erhandi.</p>
-  <p>I’m begging you, come back to me now… I’ll always love you, no matter what happens, Ribicha. Forgive me for all the mistakes I’ve made. No matter how you choose to see me, please know that I truly need you…<br><br>Thank you.</p>
+  <p>
+    Hi! It’s still me, the one who misses you and regrets your departure. My days haven’t been the same since you left my life.
+    I know my words hurt you deeply — rejecting you when you asked for a chance to stay together — and yes… I truly regret that.
+    I feel like I didn’t just lose you, but also lost my world, the one that helped me get through my hardest days.
+  </p>
+  <p>
+    I’m here to apologize for bothering you so much… but I really need you to stay with me.
+    I admit, that night I was selfish and hurt your feelings — feelings that made you refuse to take me back.
+  </p>
+  <p>
+    If your reason for leaving is that we need to grow apart… then I’d rather fix everything with you than live my life alone.
+  </p>
+  <p>
+    At first, I thought my days would go on as usual because I had friends and things to do. But they didn’t.
+    I realized that the one who gave me strength to face my hardest days was you.
+    Yes, you — the one who always supported everything I did, until I found the courage to do things.
+  </p>
+  <p>
+    I’m begging you to come back to me… because I miss you. Maybe this sounds selfish — and I know it does —
+    but whatever you’re thinking about me being fine after you left… it’s not true.
+    I hope you’ll come back to me and fix everything together.
+  </p>
+  <p>
+    It’s better for me to fix a thousand mistakes with you than to fix them by living my life alone.
+    Maybe you’ll think I’m selfish and childish, but please believe me — I really miss you and need you in my life, Ribicha Azeera Erhandi.
+  </p>
+  <p>
+    I’m begging you, come back to me now… I’ll always love you, no matter what happens, Ribicha.
+    Forgive me for all the mistakes I’ve made. No matter how you choose to see me, please know that I truly need you…
+    <br><br>Thank you.
+  </p>
   <button onclick="nextPage(3)">Next ➜</button>
-  <audio id="music2" loop>
-    <source src="https://media1.vocaroo.com/mp3/14mZqO9Olbif" type="audio/mpeg">
-  </audio>
+  
+  <!-- Embed Vocaroo untuk "Old Love" di halaman 2 -->
+  <iframe id="musicEmbed2" src="https://vocaroo.com/embed/1k32MwPxVVCh" allow="autoplay"></iframe>
 </div>
 
-<!-- PAGE 3 -->
+<!-- PAGE 3: Memories -->
 <div id="page3" class="page">
   <h1>Our Moments Together 📸</h1>
   <p>Every memory with you will always be my favorite part of life. No matter what happens, you’ll always be my most beautiful chapter. 💞</p>
 
-  <div class="photo-grid">
-    <div class="photo-frame">
-      <img src="https://i.imgur.com/ZeWkGEf.jpeg" alt="Moment 1">
-      <p>Our First Meet</p>
-    </div>
-    <div class="photo-frame">
-      <img src="https://i.imgur.com/c58uM5I.jpeg" alt="Moment 2">
-      <p>My Favourite Human</p>
-    </div>
-    <div class="photo-frame">
-      <img src="https://i.imgur.com/BdR5gEp.jpg" alt="Moment 3">
-      <p>Last Night We Ever Forget</p>
-    </div>
+  <!-- Frame Foto 1 -->
+  <div class="photo-frame">
+    <img src="https://i.imgur.com/ZeWkGEf.jpeg" alt="Moment 1">
+    <p>Our First Meet</p>
+  </div>
+
+  <!-- Frame Foto 2 -->
+  <div class="photo-frame">
+    <img src="https://i.imgur.com/c58uM5I.jpeg" alt="Moment 2">
+    <p>My Favourite Human</p>
+  </div>
+
+  <!-- Frame Foto 3 -->
+  <div class="photo-frame">
+    <img src="https://i.imgur.com/BdR5gEp.jpg" alt="Moment 3">
+    <p>Last Night We Ever Forget</p>
   </div>
 
   <p>Even if you forget everything, please remember one thing — I’ve never stopped loving you.</p>
   <p>— From the one who’ll always wait for you ❤️</p>
 
   <footer>🎵 Now playing: "About You" — The 1975</footer>
-  <audio id="music3" loop>
-    <source src="https://media1.vocaroo.com/mp3/1knlP9mewnQl" type="audio/mpeg">
-  </audio>
+  
+  <!-- Embed Vocaroo untuk musik "About You" di halaman 3 -->
+  <iframe id="musicEmbed" src="https://vocaroo.com/embed/13FjApr8Y4m4" allow="autoplay"></iframe>
 </div>
 
+<!-- Tombol Play Music -->
 <button id="playMusicBtn">Play Music 🎵</button>
 
 <script>
-const correctCode="ribicha";
+const correctCode = "ribicha";
 
-function checkCode(){
-  const input=document.getElementById("passcode").value.toLowerCase();
-  if(input===correctCode){
+function checkCode() {
+  const input = document.getElementById("passcode").value.toLowerCase();
+  if(input === correctCode){
     fadeTransition(1,2);
-    document.getElementById('music2').play();
+    // Mainkan musik "Old Love" saat masuk halaman 2
+    const embed2 = document.getElementById('musicEmbed2');
+    embed2.style.display = 'block';
   } else {
-    document.getElementById("error").style.display="block";
+    document.getElementById("error").style.display = "block";
   }
 }
 
 function nextPage(page){
-  fadeTransition(page-1,page);
-  if(page===3){
-    document.getElementById('music2').pause();
-    document.getElementById('music3').play();
+  fadeTransition(page-1, page);
+  if(page === 3){
+    // Sembunyikan musik halaman 2 dan tampilkan musik halaman 3
+    document.getElementById('musicEmbed2').style.display = 'none';
+    const embed = document.getElementById('musicEmbed');
+    embed.style.display = 'block';
   }
 }
 
-function fadeTransition(cur,next){
-  const curPage=document.getElementById('page'+cur);
-  const nextPage=document.getElementById('page'+next);
+function fadeTransition(cur, next){
+  const curPage = document.getElementById('page'+cur);
+  const nextPage = document.getElementById('page'+next);
   curPage.classList.add('fadeOut');
   setTimeout(()=>{
     curPage.classList.remove('active');
@@ -138,22 +191,32 @@ function fadeTransition(cur,next){
   },800);
 }
 
-// Hearts animation
-function createHeart(){
-  const heart=document.createElement('div'); heart.classList.add('heart');
-  heart.style.left=Math.random()*100+'vw';
-  heart.style.animationDuration=(3+Math.random()*3)+'s';
+// Heart animation
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random()*100+'vw';
+  heart.style.animationDuration = (3 + Math.random()*3)+'s';
   document.body.appendChild(heart);
   setTimeout(()=>heart.remove(),6000);
 }
 setInterval(createHeart,500);
 
-// Tombol play music
-document.getElementById('playMusicBtn').addEventListener('click',()=>{
-  const activePage=document.querySelector('.page.active');
-  if(activePage.id==='page2'){ document.getElementById('music2').play(); }
-  else if(activePage.id==='page3'){ document.getElementById('music3').play(); }
-  document.getElementById('playMusicBtn').style.display='none';
+// Tombol play musik kecil - sekarang memicu embed di halaman aktif
+const playBtn = document.getElementById('playMusicBtn');
+playBtn.addEventListener('click',()=>{
+  // Cek halaman aktif dan mainkan musik yang sesuai
+  const activePage = document.querySelector('.page.active');
+  if(activePage.id === 'page2'){
+    const embed2 = document.getElementById('musicEmbed2');
+    embed2.style.display = 'block';
+    embed2.src = embed2.src; // Paksa reload untuk autoplay
+  } else if(activePage.id === 'page3'){
+    const embed = document.getElementById('musicEmbed');
+    embed.style.display = 'block';
+    embed.src = embed.src; // Paksa reload untuk autoplay
+  }
+  playBtn.style.display = 'none';
 });
 </script>
 </body>
